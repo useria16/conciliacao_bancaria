@@ -1,0 +1,36 @@
+services:
+  api:
+    build:
+      context: ./conciliacao-api
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./conciliacao-api:/app
+      - api-pycache:/app/__pycache__
+    environment:
+      - PYTHONUNBUFFERED=1
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "3000:3000"
+    volumes:
+      - ./frontend:/app
+      - frontend-nodemodules:/app/node_modules
+      - frontend-nuxt:/app/.nuxt
+    environment:
+      - NUXT_PUBLIC_API_BASE=http://localhost:8000
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  api-pycache:
+  frontend-nodemodules:
+  frontend-nuxt:
