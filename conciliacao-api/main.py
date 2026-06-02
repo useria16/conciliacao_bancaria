@@ -11,11 +11,13 @@ from conciliacao import processar_conciliacao  # noqa: E402
 app = FastAPI(title="Conciliação Bancária Daxx")
 
 # Origens permitidas: localhost (dev) + IP da VPS em produção
-_extra = os.getenv("CORS_ORIGIN", "")
+_ip = os.getenv("CORS_ORIGIN", "")
+_port = os.getenv("CORS_PORT", "3000")
 ALLOWED_ORIGINS = [
     "http://localhost:3000",
+    "http://localhost:3002",
     "http://frontend:3000",
-    *([f"http://{_extra}:3000"] if _extra else []),
+    *([f"http://{_ip}:{_port}"] if _ip else []),
 ]
 
 app.add_middleware(
