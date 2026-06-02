@@ -21,7 +21,7 @@ services:
       dockerfile: Dockerfile.prod
     restart: unless-stopped
     ports:
-      - "3000:3000"
+      - "3001:3000"
     environment:
       - NUXT_PUBLIC_API_BASE=http://${VPS_IP}:8000
     depends_on:
