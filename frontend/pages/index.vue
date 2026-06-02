@@ -50,7 +50,7 @@ function etapaStatus(key: string) {
           class="h-10 w-auto brightness-0 invert"
         />
         <span class="text-xs font-semibold text-daxx-cyan/80 bg-daxx-cyan/10 border border-daxx-cyan/20 px-3 py-1.5 rounded-full tracking-wide">
-          Conciliação Bancária · POC
+          Conciliação Bancária · Automação
         </span>
       </div>
     </header>
@@ -273,7 +273,7 @@ function etapaStatus(key: string) {
     <!-- Footer -->
     <footer class="mt-12 bg-daxx-navy py-6 flex flex-col items-center gap-2">
       <img src="~/assets/images/logo-daxx.png" alt="Daxx Omnimedia" class="h-10 w-auto brightness-0 invert opacity-60" />
-      <p class="text-xs text-white/30">Conciliação Bancária · POC {{ new Date().getFullYear() }}</p>
+      <p class="text-xs text-white/30">Conciliação Bancária · Automação {{ new Date().getFullYear() }}</p>
     </footer>
 
   </div>
